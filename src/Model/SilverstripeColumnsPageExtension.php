@@ -300,9 +300,7 @@ class SilverstripeColumnsPageExtension extends Extension
 
     public function MyMenuItemsMenuLink($id = null)
     {
-        if ($id === null) {
-            $id = $this->getOwner()->ID;
-        }
+        $id ??= $this->getOwner()->ID;
 
         return Controller::curr()->Link() . 'myspecificpagemenuitems/' . $id . '/';
     }

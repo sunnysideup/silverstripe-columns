@@ -82,9 +82,8 @@ class SilverstripeColumnsPageControllerExtension extends Extension
                 3 => 'three',
             ];
             return $array[$count];
-        } else {
-            return $count;
         }
+        return $count;
     }
 
     /**
