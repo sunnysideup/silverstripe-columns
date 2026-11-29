@@ -161,7 +161,7 @@ class SilverstripeColumnsPageControllerExtension extends Extension
             }
         }
 
-        $id = intval($this->getOwner()->request->param('ID'));
+        $id = intval($this->getOwner()->getRequest()->param('ID'));
         $this->getOwner()->setShowMenuItemsFor($id);
         return ArrayData::create(
             [

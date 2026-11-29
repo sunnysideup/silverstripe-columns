@@ -2,9 +2,9 @@ name: columns
 ---
 Page:
   extensions:
-    - SilverstripeColumnsPageExtension
+    - Sunnysideup\Columns\Model\SilverstripeColumnsPageExtension
 PageController:
   extensions:
-    - SilverstripeColumnsPageControllerExtension
+    - Sunnysideup\Columns\Control\SilverstripeColumnsPageControllerExtension
 ---
 {  }

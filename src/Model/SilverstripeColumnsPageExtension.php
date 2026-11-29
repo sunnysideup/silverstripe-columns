@@ -9,6 +9,8 @@ use SilverStripe\Control\Controller;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\HTMLEditor\HTMLEditorField;
 use Page;
+use SilverStripe\Assets\Image;
+use SilverStripe\CMS\Controllers\RootURLController;
 use SilverStripe\CMS\Model\SiteTree;
 use SilverStripe\AssetAdmin\Forms\UploadField;
 
@@ -26,8 +28,8 @@ class SilverstripeColumnsPageExtension extends Extension
     ];
 
     private static $has_one = [
-        'SummaryImage' => 'Image',
-        'SidebarImage' => 'Image',
+        'SummaryImage' => Image::class,
+        'SidebarImage' => Image::class,
     ];
 
     private static $casting = [
@@ -257,7 +259,7 @@ class SilverstripeColumnsPageExtension extends Extension
                 $dataSet = $this->ChildrenShowInMenu(true);
             }
         } else {
-            $isHomePage = $this->getOwner()->URLSegment === Config::inst()->get('RootURLController', 'default_homepage_link');
+            $isHomePage = $this->getOwner()->URLSegment === Config::inst()->get(RootURLController::class, 'default_homepage_link');
             while ($parent && $dataSet === false) {
                 $dataSet = $parent->ChildrenShowInMenu($isHomePage);
                 if ($dataSet->count() === 0) {

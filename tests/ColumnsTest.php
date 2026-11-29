@@ -1,5 +1,7 @@
 <?php
 
+use SilverStripe\Dev\SapphireTest;
+
 class ColumnsTest extends SapphireTest
 {
     protected $usesDatabase = false;
