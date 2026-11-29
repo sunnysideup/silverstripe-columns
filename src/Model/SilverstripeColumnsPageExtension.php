@@ -254,7 +254,7 @@ class SilverstripeColumnsPageExtension extends Extension
         if ($this->showMenuItemsFor !== null) {
             if ($this->showMenuItemsFor) {
                 $page = Page::get()->byID($this->showMenuItemsFor);
-                $dataSet = $page->ChildrenShowInMenu();
+                $dataSet = ($page && $page->canView()) ? $page->ChildrenShowInMenu() : ArrayList::create();
             } else {
                 $dataSet = $this->ChildrenShowInMenu(true);
             }

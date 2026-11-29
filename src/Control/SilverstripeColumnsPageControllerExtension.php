@@ -30,7 +30,7 @@ class SilverstripeColumnsPageControllerExtension extends Extension
             }
         }
 
-        if ($this->getOwner()->owner->getFullWidthContent()) {
+        if ($this->getOwner()->getFullWidthContent()) {
             return true;
         }
     }
@@ -177,6 +177,6 @@ class SilverstripeColumnsPageControllerExtension extends Extension
     {
         $link = $this->getOwner()->Link();
 
-        return $link === 'home' || $link = '/';
+        return $link === 'home' || $link === '/';
     }
 }
