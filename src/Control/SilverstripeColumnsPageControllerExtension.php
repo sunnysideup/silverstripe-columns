@@ -30,7 +30,7 @@ class SilverstripeColumnsPageControllerExtension extends Extension
             }
         }
 
-        if ($this->getOwner()->owner->getFullWidthContent()) {
+        if ($this->getOwner()->getFullWidthContent()) {
             return true;
         }
     }
@@ -161,7 +161,7 @@ class SilverstripeColumnsPageControllerExtension extends Extension
             }
         }
 
-        $id = intval($this->getOwner()->request->param('ID'));
+        $id = intval($this->getOwner()->getRequest()->param('ID'));
         $this->getOwner()->setShowMenuItemsFor($id);
         return ArrayData::create(
             [
@@ -177,6 +177,6 @@ class SilverstripeColumnsPageControllerExtension extends Extension
     {
         $link = $this->getOwner()->Link();
 
-        return $link === 'home' || $link = '/';
+        return $link === 'home' || $link === '/';
     }
 }
